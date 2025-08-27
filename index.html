@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Txn Callback Tester</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+    button {
+      width: 100%;
+      max-width: 280px;
+      margin: 12px 0;
+      padding: 14px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .success { background: #28a745; }
+    .failed { background: #dc3545; }
+    .pending { background: #ffc107; color: #000; }
+  </style>
+</head>
+<body>
+  <button class="success" onclick="fireCallback('success')">success</button>
+  <button class="failed" onclick="fireCallback('failed')">failed</button>
+  <button class="pending" onclick="fireCallback('pending')">pending</button>
+
+  <script>
+    function fireCallback(status) {
+      const url = `https://stag.winzogames.com/txn_processing?status=${status}`;
+      window.location.href = url;
+    }
+  </script>
+</body>
+</html>
